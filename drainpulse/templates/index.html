@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DrainPulse — Intelligent Drainage Monitoring &amp; Hydraulic Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">DRAINPULSE</div>
+        <div class="brand-sub">Hydraulic Intelligence</div>
+      </div>
+    </div>
+
+    <nav class="nav-scroll">
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="live-monitoring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Live Monitoring
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Intelligence</div>
+        <button class="nav-item" data-view="hydraulic-analysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          Hydraulic Analysis
+        </button>
+        <button class="nav-item" data-view="system-diagnosis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          System Diagnosis
+        </button>
+        <button class="nav-item" data-view="capacity-analysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          Capacity Analysis
+        </button>
+        <button class="nav-item" data-view="baseline-learning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Baseline Learning
+        </button>
+        <button class="nav-item" data-view="anomaly-detection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Anomaly Detection
+        </button>
+        <button class="nav-item" data-view="predictive-warnings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Predictive Warnings
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Visualization</div>
+        <button class="nav-item" data-view="simulation-2d">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 14c3-2 5 2 8 0s5 2 8 0 4 0 4 0"/></svg>
+          2D Live Simulation
+        </button>
+        <button class="nav-item" data-view="historical-replay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Historical Replay
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Research &amp; Records</div>
+        <button class="nav-item" data-view="experiment-lab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+          Experiment Lab
+        </button>
+        <button class="nav-item" data-view="history-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          History &amp; Analytics
+        </button>
+        <button class="nav-item" data-view="alerts-warnings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Alerts &amp; Warnings
+          <span class="nav-badge hidden" id="alertNavBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="export-data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Data
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">System</div>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+          Settings
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="esp-pill">
+        <span class="pulse-dot" id="espDot"></span>
+        <div>
+          <div style="color: var(--text-primary); font-weight: 600;" id="sidebarDeviceId">ESP32-DP-NODE-01</div>
+          <div class="mono" style="font-size: 0.68rem;" id="sidebarRssi">Signal: -56 dBm • 1.0 Hz</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <select class="mode-select" id="globalModeSelect" title="Simulation / Live Mode">
+          <option value="normal">Mode: Normal Flow</option>
+          <option value="increased_inflow">Mode: Increased Inflow</option>
+          <option value="blockage">Mode: Possible Blockage</option>
+          <option value="high_water">Mode: High Water Level</option>
+          <option value="historical_replay">Mode: Historical Replay</option>
+          <option value="live">Mode: Live ESP32 Stream</option>
+        </select>
+        <span class="status-chip normal" id="globalStatusChip">● Normal Drainage</span>
+        <span class="clock-mono" id="liveClock">--:--:--</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <!-- 1. MAIN DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-label">Upstream Water Level</div>
+            <div class="kpi-value"><span id="dashUpstream">--</span><span class="kpi-unit">cm</span></div>
+            <div class="kpi-meta"><span>Sensor US-01</span><span class="mono" id="dashDelta">Δ -- cm</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Downstream Water Level</div>
+            <div class="kpi-value"><span id="dashDownstream">--</span><span class="kpi-unit">cm</span></div>
+            <div class="kpi-meta"><span>Sensor DS-02</span><span class="mono" id="dashDelay">Lag: -- s</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Inflow / Outflow</div>
+            <div class="kpi-value"><span id="dashInflow">--</span><span class="kpi-unit">L/s</span></div>
+            <div class="kpi-meta"><span>Outflow: <strong id="dashOutflow" class="mono">--</strong> L/s</span><span class="mono" id="dashEff">--% eff</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Remaining Capacity</div>
+            <div class="kpi-value"><span id="dashCapacity">--</span><span class="kpi-unit">%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="dashCapBar" style="width: 70%;"></div></div>
+            <div class="kpi-meta"><span id="dashCapLiters">-- L free</span><span id="dashTtc" class="mono">Stable</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Real-Time Water Levels &amp; Flow Telemetry</div>
+                <div class="card-subtitle">Continuous ESP32 channel monitoring</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="switchView('simulation-2d')">Open 2D Simulation →</button>
+            </div>
+            <div class="chart-box"><canvas id="dashTelemetryChart"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Intelligent Diagnosis</div>
+                <div class="card-subtitle" id="dashDiagConf">Confidence: --%</div>
+              </div>
+              <span class="status-chip normal" id="dashDiagBadge">Normal</span>
+            </div>
+            <ul class="evidence-list" id="dashEvidenceList"></ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Hydraulic Fingerprint Similarity</div>
+              <span class="mono" style="color: var(--accent-cyan); font-weight: 700;" id="dashFpSim">--%</span>
+            </div>
+            <div class="chart-box"><canvas id="dashRadarChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Warnings &amp; Alerts</div>
+              <button class="btn btn-outline btn-sm" onclick="switchView('alerts-warnings')">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Type</th><th>Time</th><th>Status</th></tr></thead>
+                <tbody id="dashRecentAlerts"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. LIVE MONITORING -->
+      <section class="view" id="view-live-monitoring">
+        <div class="grid-3">
+          <div class="card">
+            <div class="kpi-label">ESP32 Telemetry Link</div>
+            <div class="kpi-value" style="font-size: 1.35rem; color: var(--accent-emerald);" id="liveConnStatus">CONNECTED</div>
+            <div class="kpi-meta"><span id="liveDevice">ESP32-DP-NODE-01</span><span class="mono" id="liveRssi">-56 dBm</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Upstream vs Downstream Δ</div>
+            <div class="kpi-value"><span id="liveDelta">--</span><span class="kpi-unit">cm</span></div>
+            <div class="kpi-meta"><span>Head differential</span><span class="mono" id="liveRest">Restriction: 0%</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Net Channel Accumulation</div>
+            <div class="kpi-value"><span id="liveNetFlow">--</span><span class="kpi-unit">L/s</span></div>
+            <div class="kpi-meta"><span>Inflow minus Outflow</span><span class="mono" id="liveTimestamp">--:--:--</span></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Water-Level Comparison (Upstream vs Downstream)</div></div>
+            <div class="chart-box-tall"><canvas id="liveLevelChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Inflow vs Outflow Rate (L/s)</div></div>
+            <div class="chart-box-tall"><canvas id="liveFlowChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HYDRAULIC ANALYSIS (Fingerprinting + Response Delay) -->
+      <section class="view" id="view-hydraulic-analysis">
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-label">Fingerprint Similarity</div>
+            <div class="kpi-value"><span id="haSimilarity">--</span><span class="kpi-unit">%</span></div>
+            <div class="kpi-meta"><span>vs Learned Baseline</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Flow-to-Level Ratio</div>
+            <div class="kpi-value"><span id="haFlowRatio">--</span></div>
+            <div class="kpi-meta"><span>L/s per cm depth</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Response Delay</div>
+            <div class="kpi-value"><span id="haDelay">--</span><span class="kpi-unit">s</span></div>
+            <div class="kpi-meta"><span>Baseline: <span id="haBaseDelay">--</span>s</span><span id="haDelayStatus">--</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Flow Attenuation</div>
+            <div class="kpi-value"><span id="haAtten">--</span><span class="kpi-unit">%</span></div>
+            <div class="kpi-meta"><span>Damping: <span id="haDamping">--</span></span></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">6-Axis Hydraulic Fingerprint vs Baseline</div></div>
+            <div class="chart-box-tall"><canvas id="haRadarChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Response Delay &amp; Hydraulic Pattern Notes</div></div>
+            <ul class="evidence-list" id="haNotesList">
+              <li class="evidence-item">Hydraulic fingerprinting models the characteristic relationship between water depth, inflow intensity, head loss, and downstream response lag.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SYSTEM DIAGNOSIS -->
+      <section class="view" id="view-system-diagnosis">
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Active System Diagnosis</div>
+                <div class="card-subtitle">Multi-measurement evidence-based evaluation</div>
+              </div>
+              <span class="status-chip normal" id="diagMainBadge">Normal Drainage</span>
+            </div>
+            <div style="margin-bottom: 14px; font-size: 0.85rem; color: var(--text-secondary);">
+              Confidence Score: <strong class="mono" style="color: #fff;" id="diagConf">--%</strong>
+            </div>
+            <ul class="evidence-list" id="diagEvidenceList"></ul>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Diagnostic Classifications</div></div>
+            <ul class="evidence-list">
+              <li class="evidence-item normal"><strong>Normal Drainage</strong> — Balanced levels &amp; high conveyance.</li>
+              <li class="evidence-item warning"><strong>Increased Inflow</strong> — Surge above baseline with active outflow.</li>
+              <li class="evidence-item warning"><strong>Reduced Flow</strong> — Moderate efficiency drop &amp; damping.</li>
+              <li class="evidence-item critical"><strong>Possible Blockage</strong> — High head differential + outflow loss.</li>
+              <li class="evidence-item critical"><strong>Critically High Water Levels</strong> — Channel approaching overflow.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recent Diagnosis Transitions</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Condition</th><th>Severity</th><th>Confidence</th><th>Key Evidence</th></tr></thead>
+              <tbody id="diagHistoryTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CAPACITY ANALYSIS -->
+      <section class="view" id="view-capacity-analysis">
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-label">Available Capacity</div>
+            <div class="kpi-value"><span id="capRemPct">--</span><span class="kpi-unit">%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="capBar" style="width: 70%;"></div></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Remaining Freeboard</div>
+            <div class="kpi-value"><span id="capRemCm">--</span><span class="kpi-unit">cm</span></div>
+            <div class="kpi-meta"><span>Channel height: 100 cm</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Available Volume</div>
+            <div class="kpi-value"><span id="capRemVol">--</span><span class="kpi-unit">L</span></div>
+            <div class="kpi-meta"><span>12m × 0.6m channel</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Time to Critical</div>
+            <div class="kpi-value" style="font-size: 1.25rem;" id="capTtc">--</div>
+            <div class="kpi-meta"><span>Critical threshold: <span id="capCritThresh">85</span> cm</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Channel Capacity Utilization Trend</div></div>
+          <div class="chart-box-tall"><canvas id="capChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- 6. BASELINE LEARNING -->
+      <section class="view" id="view-baseline-learning">
+        <div class="grid-3">
+          <div class="card">
+            <div class="kpi-label">Samples Learned</div>
+            <div class="kpi-value" id="baseSamples">--</div>
+            <div class="kpi-meta"><span>Adaptive rolling reference</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Learned Upstream Mean</div>
+            <div class="kpi-value"><span id="baseUpMean">--</span><span class="kpi-unit">cm</span></div>
+            <div class="kpi-meta"><span>σ = <span id="baseUpStd">--</span> cm</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Learned Flow Efficiency</div>
+            <div class="kpi-value"><span id="baseFlowEff">--</span><span class="kpi-unit">%</span></div>
+            <div class="kpi-meta"><span>Updated: <span id="baseUpdated">--</span></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Current Readings vs Learned Reference Baseline</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Parameter</th><th>Learned Baseline</th><th>Current Reading</th><th>Deviation</th></tr></thead>
+              <tbody id="baselineTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ANOMALY DETECTION -->
+      <section class="view" id="view-anomaly-detection">
+        <div class="grid-3">
+          <div class="card">
+            <div class="kpi-label">Anomaly Status</div>
+            <div class="kpi-value" style="font-size: 1.35rem;" id="anomStatus">NOMINAL</div>
+            <div class="kpi-meta"><span>Active anomalies: <strong id="anomCount">0</strong></span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Upstream Z-Score</div>
+            <div class="kpi-value" id="anomZUp">0.00σ</div>
+            <div class="kpi-meta"><span>Threshold: ±2.2σ</span></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Differential Z-Score</div>
+            <div class="kpi-value" id="anomZDelta">0.00σ</div>
+            <div class="kpi-meta"><span>Upstream − Downstream</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Detected Hydraulic Anomalies</div></div>
+          <ul class="evidence-list" id="anomList"></ul>
+        </div>
+      </section>
+
+      <!-- 8. PREDICTIVE WARNINGS -->
+      <section class="view" id="view-predictive-warnings">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Early-Warning &amp; Risk Projections</div>
+              <div class="card-subtitle">Trend-based hydraulic forecasting before critical thresholds are breached</div>
+            </div>
+          </div>
+          <div class="grid-2" id="predictiveCards"></div>
+        </div>
+      </section>
+
+      <!-- 9. 2D LIVE DRAINAGE SIMULATION (FLAGSHIP) -->
+      <section class="view" id="view-simulation-2d">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">2D Live Drainage Channel Simulation</div>
+              <div class="card-subtitle">Real-time cross-sectional visualization of water flow, levels, restrictions &amp; sensor probes</div>
+            </div>
+            <span class="status-chip normal" id="simModeBadge">Normal Flow Mode</span>
+          </div>
+
+          <div class="sim-toolbar">
+            <button class="mode-btn active" data-simmode="normal">Normal Flow Mode</button>
+            <button class="mode-btn" data-simmode="increased_inflow">Increased Inflow Mode</button>
+            <button class="mode-btn" data-simmode="blockage">Possible Blockage Mode</button>
+            <button class="mode-btn" data-simmode="high_water">High Water Level Mode</button>
+            <button class="mode-btn" data-simmode="historical_replay">Historical Replay Mode</button>
+            <button class="mode-btn" data-simmode="live">Live ESP32 Mode</button>
+          </div>
+
+          <div class="sim-canvas-wrap">
+            <canvas id="drainageCanvas" width="1100" height="390"></canvas>
+          </div>
+
+          <div class="controls-bar">
+            <div class="slider-group">
+              <label><span>Inflow Multiplier (Simulation Input)</span><strong class="mono" id="simInflowVal">1.0×</strong></label>
+              <input type="range" id="simInflowSlider" min="0.5" max="3.0" step="0.1" value="1.0" />
+            </div>
+            <div class="slider-group">
+              <label><span>Channel Restriction / Blockage</span><strong class="mono" id="simRestVal">0%</strong></label>
+              <input type="range" id="simRestSlider" min="0" max="90" step="5" value="0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. HISTORICAL REPLAY -->
+      <section class="view" id="view-historical-replay">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Historical Event Replay (Storm Surge &amp; Blockage Incident)</div>
+              <div class="card-subtitle">Scrub through recorded telemetry in 2D cross-section</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary btn-sm" id="replayPlayBtn">▶ Play Replay</button>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap">
+            <canvas id="replayCanvas" width="1100" height="360"></canvas>
+          </div>
+          <div class="controls-bar">
+            <div class="slider-group" style="grid-column: 1 / -1;">
+              <label><span>Timeline Frame</span><strong class="mono" id="replayFrameLabel">0 / 90</strong></label>
+              <input type="range" id="replayScrubber" min="0" max="89" step="1" value="0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. EXPERIMENT LAB -->
+      <section class="view" id="view-experiment-lab">
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Run Controlled Hydraulic Experiment</div></div>
+            <form id="expForm" class="form-grid">
+              <div class="form-field">
+                <label>Experiment Name</label>
+                <input type="text" id="expName" placeholder="e.g., 45% Debris Restriction Test" required />
+              </div>
+              <div class="form-field">
+                <label>Experiment Type</label>
+                <select id="expType">
+                  <option>Normal-Flow Experiment</option>
+                  <option>Increased-Inflow Experiment</option>
+                  <option>Adjustable Restriction Experiment</option>
+                  <option>Capacity Estimation Experiment</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Inflow Rate (L/s)</label>
+                <input type="number" id="expInflow" value="24" min="5" max="45" step="0.5" />
+              </div>
+              <div class="form-field">
+                <label>Restriction (%)</label>
+                <input type="number" id="expRest" value="35" min="0" max="90" step="5" />
+              </div>
+              <div class="form-field" style="display:flex; align-items:flex-end;">
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Run &amp; Record Experiment</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Experiment Comparison Chart</div></div>
+            <div class="chart-box"><canvas id="expChart"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recorded Experimental Runs</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Inflow</th><th>Restriction</th><th>Peak Upstream</th><th>Delay</th><th>Remaining Cap</th><th>Diagnosis</th></tr></thead>
+              <tbody id="expTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. HISTORY & ANALYTICS -->
+      <section class="view" id="view-history-analytics">
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header"><div class="card-title">Historical Water Levels &amp; Flow Rates (Last 60 Samples)</div></div>
+          <div class="chart-box-tall"><canvas id="historyChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Measurement Log</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Timestamp</th><th>Upstream (cm)</th><th>Downstream (cm)</th><th>Inflow (L/s)</th><th>Outflow (L/s)</th><th>Mode</th></tr></thead>
+              <tbody id="historyTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. ALERTS & WARNINGS -->
+      <section class="view" id="view-alerts-warnings">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">System Alerts &amp; Warning Log</div>
+              <div class="card-subtitle">Automated hydraulic threshold and anomaly alerts</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Alert Type</th><th>Timestamp</th><th>Measurements</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="alertsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. EXPORT DATA -->
+      <section class="view" id="view-export-data">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Sensor Measurements (CSV)</div></div>
+            <p class="card-subtitle" style="margin-bottom: 14px;">Raw upstream/downstream water levels, inflow/outflow rates, and ESP32 RSSI.</p>
+            <a class="btn btn-primary" href="/api/export/sensor_measurements">Download sensor_measurements.csv</a>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Hydraulic Analysis (CSV)</div></div>
+            <p class="card-subtitle" style="margin-bottom: 14px;">Computed head differentials, flow efficiency percentages, and attenuation.</p>
+            <a class="btn btn-primary" href="/api/export/hydraulic_analysis">Download hydraulic_analysis.csv</a>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Experimental Results (CSV)</div></div>
+            <p class="card-subtitle" style="margin-bottom: 14px;">All Experiment Lab runs, peak levels, response delays, and diagnoses.</p>
+            <a class="btn btn-primary" href="/api/export/experimental_results">Download experimental_results.csv</a>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Alert History (CSV)</div></div>
+            <p class="card-subtitle" style="margin-bottom: 14px;">Complete log of active and resolved system warnings and reasons.</p>
+            <a class="btn btn-primary" href="/api/export/alert_history">Download alert_history.csv</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header"><div class="card-title">Sensor &amp; Threshold Configuration</div></div>
+          <form id="settingsForm" class="form-grid">
+            <div class="form-field">
+              <label>ESP32 Device ID</label>
+              <input type="text" id="setDeviceId" value="ESP32-DP-NODE-01" />
+            </div>
+            <div class="form-field">
+              <label>Channel Max Height (cm)</label>
+              <input type="number" id="setMaxCm" value="100" />
+            </div>
+            <div class="form-field">
+              <label>Warning Threshold (cm)</label>
+              <input type="number" id="setWarnCm" value="70" />
+            </div>
+            <div class="form-field">
+              <label>Critical Threshold (cm)</label>
+              <input type="number" id="setCritCm" value="85" />
+            </div>
+            <div class="form-field">
+              <label>Blockage Differential Threshold (cm)</label>
+              <input type="number" id="setBlockDelta" value="18" />
+            </div>
+            <div class="form-field">
+              <label>Anomaly Z-Score Threshold</label>
+              <input type="number" id="setZThresh" value="2.2" step="0.1" />
+            </div>
+            <div class="form-field" style="display:flex; align-items:flex-end;">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Data Management</div></div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="resetData('alerts')">Mark All Alerts Resolved</button>
+            <button class="btn btn-outline" onclick="resetData('baseline')">Recalibrate Baseline from Current Flow</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/simulation2d.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
